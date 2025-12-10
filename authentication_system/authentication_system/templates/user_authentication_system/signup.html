@@ -1,0 +1,86 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>singup</title>
+</head>
+<body>
+    <h2>Singup</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Singup</button>
+</form>
+
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Signup</title>
+    <style>
+        body {
+            font-family: Arial;
+            width: 400px;
+            margin: auto;
+            padding-top: 20px;
+        }
+
+        h2 {
+            margin-bottom: 10px;
+        }
+
+        .form-box {
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            border: 1px solid #bbb;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 8px 15px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Signup</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <div class="form-box">
+        <label>Username:</label>
+        {{ form.username }}
+    </div>
+
+    <div class="form-box">
+        <label>Email:</label>
+        {{ form.gmail }}
+    </div>
+
+    <div class="form-box">
+        <label>Password:</label>
+        {{ form.password }}
+    </div>
+
+    <div class="form-box">
+        <label>Bio:</label>
+        {{ form.bio }}
+    </div>
+
+    <button type="submit">Signup</button>
+</form>
+
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Authentication System</title>
+    <style>
+        body {
+            font-family: Arial;
+            width: 500px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        h2 {
+            margin-bottom: 5px;
+            margin-top: 25px;
+        }
+
+        input, button {
+            padding: 8px;
+            margin-top: 5px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .half {
+            width: 48%;
+            float: left;
+        }
+        
+        .right {
+            float: right;
+        }
+
+        .clear {
+            clear: both;
+        }
+
+        a {
+            margin-right: 10px;
+        }
+
+        .border {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Login</h1>
+
+<div class="border">
+    <form action="{% url 'login' %}" method="POST">
+        {% csrf_token %}
+        
+        <label>Username:</label>
+        <input type="text" name="username">
+
+        <label>Password:</label>
+        <input type="password" name="password">
+
+        <button type="submit">Login</button>
+    </form>
+
+    <a href="{% url 'singup' %}">Signup</a>
+    <a href="#">Password reset</a>
+</div>
+
+
+<h2>Signup</h2>
+
+<div class="border">
+
+    <form action="{% url 'singup' %}" method="POST">
+        {% csrf_token %}
+
+        <div class="half">
+            <label>Username:</label>
+            <input type="text" name="username">
+
+            <label>Email:</label>
+            <input type="email" name="gmail">
+
+            <label>Confirm password:</label>
+            <input type="password" name="password">
+        </div>
+
+        <div class="half right">
+            <label>Password reset</label>
+            <input type="email" placeholder="Email for reset">
+
+            <button type="button">Reset password</button>
+        </div>
+
+        <div class="clear"></div>
+
+        <button type="submit">Signup</button>
+    </form>
+</div>
+
+
+<h2>Profile</h2>
+
+<div class="border">
+    <p><strong>Username:</strong> johndoe</p>
+    <p><strong>Email:</strong> johndoe@example.com</p>
+</div>
+
+</body>
+</html>
